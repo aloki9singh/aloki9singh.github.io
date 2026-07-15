@@ -2,32 +2,151 @@
 @tailwind components;
 @tailwind utilities;
 
-/* @import url("https://fonts.googleapis.com/css2?family=Tangerine:bold"); */
-/* @import url('https://fonts.googleapis.com/css2?family=Tangerine:wght@700&display=swap'); */
- @import url('https://fonts.googleapis.com/css2?family=Raleway:wght@700&display=swap'); 
- @import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600;700&family=Inter:wght@300;400;600;700;800&family=Outfit:wght@300;400;600;700;900&display=swap');
+
 @layer base {
   body {
-    @apply font-[Raleway];
-    
-  }
-  li{
-    @apply px-4;
-    @apply cursor-pointer
+    @apply bg-cyber-black text-white font-sans overflow-x-hidden selection:bg-cyber-cyan selection:text-black;
   }
 }
 
-.content-div{
-  background-repeat:no-repeat ;
-  background-size: cover;
-  background-position: center;
-  height: 250px;
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
 }
-.content-div:hover{
-   background-image: linear-gradient(
-    to right,
-    rgba(112,157,255,0.8)
-    hsla(242,74%,61%,0.8)
-   )!important;
- 
+::-webkit-scrollbar-track {
+  background: #050608;
+}
+::-webkit-scrollbar-thumb {
+  background: #0e111a;
+  border: 1px solid #00f0ff;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00f0ff;
+  box-shadow: 0 0 10px #00f0ff;
+}
+
+/* Cyberpunk Loader Styles */
+.loader-container {
+  position: absolute;
+  top: 45%;
+  left: 48%;
+}
+
+.loader-square {
+  width: 10px;
+  height: 35px;
+  background: #00f0ff;
+  border-radius: 10px;
+  display: block;
+  -webkit-animation: turn 2.5s ease infinite;
+  animation: turn 2.5s ease infinite;
+  box-shadow: 0 0 15px #00f0ff, 0 0 30px #a855f7;
+}
+
+.loader-top {
+  position: absolute;
+  left: 40%;
+  top: 50%;
+  -webkit-transform: rotate(90deg);
+  transform: rotate(90deg);
+}
+
+.loader-bottom {
+  position: absolute;
+  left: 40%;
+  top: 50%;
+  -webkit-transform: rotate(-90deg);
+  transform: rotate(-90deg);
+}
+
+.loader-left {
+  position: absolute;
+  left: 40%;
+  top: 50%;
+}
+
+.loader-right {
+  position: absolute;
+  left: 40%;
+  top: 50%;
+  -webkit-transform: rotate(-180deg);
+  transform: rotate(-180deg);
+}
+
+@-webkit-keyframes turn {
+  0% {
+    transform: translateX(0) translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateX(400%) translateY(100%) rotate(90deg);
+  }
+  100% {
+    transform: translateX(0) translateY(0) rotate(0);
+  }
+}
+
+@keyframes turn {
+  0% {
+    transform: translateX(0) translateY(0) rotate(0);
+  }
+  70% {
+    transform: translateX(400%) translateY(100%) rotate(90deg);
+  }
+  100% {
+    transform: translateX(0) translateY(0) rotate(0);
+  }
+}
+
+/* Glassmorphism card utilities */
+.cyber-glass {
+  background: rgba(14, 17, 26, 0.65);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 240, 255, 0.12);
+}
+
+.cyber-glass-purple {
+  background: rgba(14, 17, 26, 0.65);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(168, 85, 247, 0.12);
+}
+
+/* Custom glow utility on hover */
+.hover-glow-cyan:hover {
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
+  border-color: rgba(0, 240, 255, 0.6);
+}
+
+.hover-glow-purple:hover {
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+  border-color: rgba(168, 85, 247, 0.6);
+}
+
+/* Matrix scanning visual line effect */
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+.animate-scanline {
+  animation: scanline 8s linear infinite;
+}
+
+/* Smooth fade-in utility */
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
