@@ -1,16 +1,15 @@
 {
   "files": {
-    "main.css": "/static/css/main.17eb2b87.css",
-    "main.js": "/static/js/main.718a6c13.js",
+    "main.css": "/static/css/main.6feaca08.css",
+    "main.js": "/static/js/main.5917b615.js",
     "static/media/Alok Singh.png": "/static/media/Alok Singh.cc8da825390ce70f3b23.png",
-    "static/media/Alok-Singh-Resume.pdf": "/static/media/Alok-Singh-Resume.7ef355c9c8bc7d5bd52d.pdf",
     "static/media/AS text logo.png": "/static/media/AS text logo.14325f085b676d876afd.png",
     "index.html": "/index.html",
-    "main.17eb2b87.css.map": "/static/css/main.17eb2b87.css.map",
-    "main.718a6c13.js.map": "/static/js/main.718a6c13.js.map"
+    "main.6feaca08.css.map": "/static/css/main.6feaca08.css.map",
+    "main.5917b615.js.map": "/static/js/main.5917b615.js.map"
   },
   "entrypoints": [
-    "static/css/main.17eb2b87.css",
-    "static/js/main.718a6c13.js"
+    "static/css/main.6feaca08.css",
+    "static/js/main.5917b615.js"
   ]
 }
