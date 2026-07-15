@@ -19,9 +19,9 @@ export const About2 = () => {
           
           <div id="user-detail-intro" className="space-y-4">
             <p className="text-lg font-mono text-white leading-relaxed">
-              &quot;A 6ft tall Full Stack Developer originally from Orai (UP), currently based in Ghaziabad. Driven by engineering high-performance backend architectures and pixel-perfect UI systems. Balancing enterprise-level development with academic pursuits in MCA.&quot;
+              &quot;A Full Stack Developer originally from Orai (UP), currently based in Ghaziabad. Driven by engineering high-performance backend architectures and pixel-perfect UI systems. Balancing enterprise-level development with academic pursuits in MCA.&quot;
             </p>
-
+            
             <p className="text-sm text-cyber-gray-400 leading-relaxed">
               Equipped with a Rajput / Kshatriya Warrior mindset, I approach coding with precision, honor, and a relentless focus on excellence. I translate warrior discipline into optimizing backend performance, designing robust database schemas, and maintaining high server reliability.
             </p>
@@ -35,7 +35,7 @@ export const About2 = () => {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-cyber-gray-300">
               <div>
-                <span className="text-cyber-green">PHYSICAL_PROFILE:</span> 6ft / Warrior Stance
+                <span className="text-cyber-green">ROLE:</span> Full Stack Developer
               </div>
               <div>
                 <span className="text-cyber-green">GEOGRAPHY:</span> Ghaziabad / Noida, India

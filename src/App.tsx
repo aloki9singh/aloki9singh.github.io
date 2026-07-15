@@ -11,63 +11,67 @@ import Contact from './Components/Contact';
 import { Footer } from './Components/Footer';
 import { AdminDashboard, ProjectLog } from './Components/AdminDashboard';
 import { AnimatedBackground } from './Components/AnimatedBackground';
+import { ResumeModal } from './Components/ResumeModal';
 
 // Default initial data for Alok Singh redone to match the new schema
 const DEFAULT_PROJECTS: ProjectLog[] = [
   {
-    id: '1',
-    name: 'Enterprise CRM Architecture & Optimization',
-    badges: ['React', 'TypeScript', 'Tailwind CSS', 'PostgreSQL', 'PM2', 'Postman'],
-    description: 'Designed and engineered the end-to-end architecture, UI refinements, and performance tuning of GrowingPro Technologies\' internal enterprise CRM. Implemented complex database query optimization, transitioned WFH workflows seamlessly, and built server-side PM2 active process monitors.',
+    id: 'fluxx_india',
+    name: 'Fluxx India Website, CRM & Backend',
+    badges: ['Node.js', 'Express.js', 'React', 'PostgreSQL', 'Role-Based Auth', 'Email Automation'],
+    description: 'Developed the primary corporate website and engineered its integrated CRM + Backend. Built role-based authentication, Lead LMS and tracking systems, automated email notifications triggered on status basis, and custom frontend controls.',
     date: 'Oct 2025 - Present',
     published: true,
     featured: true,
     category: 'Full Stack',
     githubUrl: 'https://github.com/aloki9singh',
-    liveUrl: 'https://aloki9singh.github.io',
+    liveUrl: 'https://www.fluxxindia.com/',
     order: 0
   },
   {
-    id: '2',
-    name: 'High-Performance Database Schema Tuning',
-    badges: ['PostgreSQL', 'MongoDB', 'pgAdmin 4'],
-    description: 'Developed and restructured schemas to handle large transaction sets efficiently. Analyzed database execution plans via pgAdmin 4, optimized slow queries, and implemented efficient indexing strategies that reduced load times by 40%.',
+    id: 'fluxx_events',
+    name: 'Fluxx Events Platform',
+    badges: ['React', 'Tailwind CSS', 'Node.js', 'PostgreSQL'],
+    description: 'Co-developed and structured the in-house event booking and management system for Fluxx Events. Engineered interactive components for event scheduling, user reservations, and layout management.',
     date: 'Dec 2025',
     published: true,
     featured: true,
-    category: 'Backend',
+    category: 'Frontend',
     githubUrl: 'https://github.com/aloki9singh',
+    liveUrl: 'https://www.fluxxevents.com/',
     order: 1
   },
   {
-    id: '3',
-    name: 'Pipeline & Server Monitor',
-    badges: ['PM2', 'Terminus', 'Postman', 'React'],
-    description: 'Designed and deployed an internal server-side process monitoring system using PM2 and Terminus. Automated remote environment deployments and configured Postman API testing automation suites to maintain service reliability during remote operations.',
-    date: 'Feb 2026',
+    id: 'koncept_conference',
+    name: 'Koncept Conference Portal',
+    badges: ['React', 'Tailwind CSS', 'Express.js', 'MongoDB'],
+    description: 'Engineered the frontend and custom interactive layout of the in-house Koncept Conference portal. Designed components for schedules, speaker lineups, and seamless client registrations.',
+    date: 'Jan 2026',
     published: true,
     featured: false,
-    category: 'DevOps',
+    category: 'Frontend',
     githubUrl: 'https://github.com/aloki9singh',
+    liveUrl: 'https://www.konceptconference.com/',
     order: 2
   },
   {
-    id: '4',
-    name: 'Full Stack Web Development Certification',
-    badges: ['HTML', 'Chakra UI', 'React', 'Node.js', 'MongoDB'],
-    description: 'Successfully completed the comprehensive Full Stack Web Development Program at Masai School. Engineered multiple frontend clone applications and developed API integration architectures within full-stack constructs.',
-    date: 'Apr 2022 - Jun 2023',
+    id: 'fluxx_groups_crm',
+    name: 'Fluxx Groups Enterprise CRM',
+    badges: ['React', 'Redux', 'Node.js', 'PostgreSQL', 'PM2'],
+    description: 'Designed and deployed workflow management modules for the central enterprise CRM at Fluxx Groups. Handled secure logging, active query optimization, process monitor status tracking, and automated routing.',
+    date: 'Feb 2026',
     published: true,
-    featured: false,
+    featured: true,
     category: 'Full Stack',
     githubUrl: 'https://github.com/aloki9singh',
+    liveUrl: 'https://crm.fluxxgroups.com/',
     order: 3
   },
   {
-    id: '5',
+    id: 'futuristic_portfolio',
     name: 'Futuristic Developer Portfolio',
     badges: ['React', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
-    description: 'A self-representing Awwwards-quality developer portfolio. Designed with premium glassmorphism panels, customized canvas particle motion backgrounds, scroll transitions, and a secure local CMS admin interface for logs management.',
+    description: 'A self-representing, interactive Awwwards-quality developer portfolio. Designed with premium glassmorphism panels, customized particle motion backgrounds, scroll transitions, and a secure local CMS admin interface for log management.',
     date: 'Jul 2026',
     published: true,
     featured: false,
@@ -81,11 +85,12 @@ const DEFAULT_PROJECTS: ProjectLog[] = [
 function App() {
   const [loading, setLoading] = useState(true);
   const [showAdmin, setShowAdmin] = useState(false);
+  const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [projects, setProjects] = useState<ProjectLog[]>([]);
 
   // Load projects from localStorage or use defaults
   useEffect(() => {
-    const saved = localStorage.getItem('alok_portfolio_logs');
+    const saved = localStorage.getItem('alok_portfolio_logs_v2');
     if (saved) {
       try {
         const parsed = JSON.parse(saved) as ProjectLog[];
@@ -97,13 +102,13 @@ function App() {
         });
         const sorted = merged.sort((a, b) => a.order - b.order);
         setProjects(sorted);
-        localStorage.setItem('alok_portfolio_logs', JSON.stringify(sorted));
+        localStorage.setItem('alok_portfolio_logs_v2', JSON.stringify(sorted));
       } catch (e) {
         setProjects(DEFAULT_PROJECTS);
       }
     } else {
       setProjects(DEFAULT_PROJECTS);
-      localStorage.setItem('alok_portfolio_logs', JSON.stringify(DEFAULT_PROJECTS));
+      localStorage.setItem('alok_portfolio_logs_v2', JSON.stringify(DEFAULT_PROJECTS));
     }
   }, []);
 
@@ -126,7 +131,7 @@ function App() {
     // Re-assign correct order values based on indices
     const ordered = updatedList.map((p, index) => ({ ...p, order: index }));
     setProjects(ordered);
-    localStorage.setItem('alok_portfolio_logs', JSON.stringify(ordered));
+    localStorage.setItem('alok_portfolio_logs_v2', JSON.stringify(ordered));
   };
 
   const handleAddProject = (newProj: Omit<ProjectLog, 'id' | 'order'>) => {
@@ -171,9 +176,9 @@ function App() {
 
       {!loading && (
         <div className="relative z-10">
-          <Navbar onOpenAdmin={openAdmin} />
+          <Navbar onOpenAdmin={openAdmin} onOpenResume={() => setIsResumeOpen(true)} />
           
-          <Home />
+          <Home onOpenResume={() => setIsResumeOpen(true)} />
           <About2 />
           <Skills />
           <Tools />
@@ -196,6 +201,14 @@ function App() {
               onDelete={handleDeleteProject}
               onReorder={handleReorder}
               onClose={closeAdmin}
+            />
+          )}
+
+          {isResumeOpen && (
+            <ResumeModal
+              isOpen={isResumeOpen}
+              onClose={() => setIsResumeOpen(false)}
+              projects={projects}
             />
           )}
         </div>

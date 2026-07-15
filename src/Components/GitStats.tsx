@@ -62,17 +62,16 @@ export const GitStats = () => {
             </div>
           </div>
 
-          {/* Most Used Languages Card */}
+          {/* Github Stats Card */}
           <div className="border border-cyber-gray-800 bg-cyber-darker/40 p-6 rounded-2xl flex flex-col items-center hover:border-cyber-blue transition duration-300">
             <h3 className="font-mono text-xs text-cyber-blue font-bold mb-4 self-start">
-              // LANGUAGE_ANALYSIS
+              // STATS_MODULE
             </h3>
             <div className="w-full flex justify-center">
-          
               <img 
-               id="github-top-langs"
-               src="https://github-readme-stats.shion.dev/api/top-langs/?username=aloki9singh&theme=dark&hide_border=true&layout=compact" 
-               alt="Alok Singh Github Top Languages"
+               id="github-stats-card"
+               src="https://github-stats-extended.vercel.app/api?username=aloki9singh&show_icons=true&theme=dark&hide_border=true" 
+               alt="Alok Singh Github Stats"
                className="w-full max-w-md mx-auto rounded-lg shadow-lg hover:scale-105 transition-transform duration-300"
               />
             </div>

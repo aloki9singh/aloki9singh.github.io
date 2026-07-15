@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { ProjectLog } from "./AdminDashboard";
-import { FaDatabase, FaCode, FaServer, FaGithub, FaExternalLinkAlt } from "react-icons/fa";
+import { FaDatabase, FaCode, FaServer, FaGithub, FaExternalLinkAlt, FaTimes } from "react-icons/fa";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface ProjectContainerProps {
@@ -9,13 +9,21 @@ interface ProjectContainerProps {
 
 export const ProjectContainer: React.FC<ProjectContainerProps> = ({ projects }) => {
   const [activeFilter, setActiveFilter] = useState("ALL");
+  const [selectedProject, setSelectedProject] = useState<ProjectLog | null>(null);
 
   const categories = ["ALL", "FULL STACK", "FRONTEND", "BACKEND", "DEVOPS"];
 
   // Filter projects by category
   const filteredProjects = projects.filter((p) => {
     if (activeFilter === "ALL") return true;
-    return (p.category || "").toUpperCase() === activeFilter;
+    const cat = (p.category || "").toUpperCase();
+    if (activeFilter === "BACKEND") {
+      return cat === "BACKEND" || cat === "FULL STACK";
+    }
+    if (activeFilter === "FRONTEND") {
+      return cat === "FRONTEND" || cat === "FULL STACK";
+    }
+    return cat === activeFilter;
   });
 
   const getBadgeStyle = (badge: string) => {
@@ -108,7 +116,8 @@ export const ProjectContainer: React.FC<ProjectContainerProps> = ({ projects }) 
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: index * 0.05 }}
                 key={proj.id}
-                className={`project-card border bg-cyber-darker/60 hover:bg-cyber-darker/80 hover:shadow-glow-cyan-sm p-6 rounded-2xl transition-all duration-300 flex flex-col justify-between group relative overflow-hidden ${
+                onClick={() => setSelectedProject(proj)}
+                className={`project-card border bg-cyber-darker/60 hover:bg-cyber-darker/80 hover:shadow-glow-cyan-sm p-6 rounded-2xl transition-all duration-300 flex flex-col justify-between group relative overflow-hidden cursor-pointer ${
                   proj.featured ? "border-cyber-purple/40" : "border-cyber-gray-600/20"
                 }`}
               >
@@ -148,7 +157,7 @@ export const ProjectContainer: React.FC<ProjectContainerProps> = ({ projects }) 
                     )}
                   </div>
                   
-                  <p className="project-description text-xs text-cyber-gray-300 font-sans leading-relaxed mb-6">
+                  <p className="project-description text-xs text-cyber-gray-300 font-sans leading-relaxed mb-6 line-clamp-3">
                     {proj.description}
                   </p>
                 </div>
@@ -171,33 +180,11 @@ export const ProjectContainer: React.FC<ProjectContainerProps> = ({ projects }) 
                     </div>
                   </div>
 
-                  {/* Code & Demo Links */}
-                  {(proj.githubUrl || proj.liveUrl) && (
-                    <div className="flex items-center space-x-4 pt-2 border-t border-white/5">
-                      {proj.githubUrl && (
-                        <a
-                          href={proj.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center space-x-1.5 font-mono text-[10px] text-cyber-gray-400 hover:text-white transition duration-200"
-                        >
-                          <FaGithub />
-                          <span>SOURCE_CODE</span>
-                        </a>
-                      )}
-                      {proj.liveUrl && (
-                        <a
-                          href={proj.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center space-x-1.5 font-mono text-[10px] text-cyber-cyan hover:underline transition duration-200"
-                        >
-                          <FaExternalLinkAlt />
-                          <span>LIVE_MODULE</span>
-                        </a>
-                      )}
-                    </div>
-                  )}
+                  {/* View Details Indicator */}
+                  <div className="text-[10px] font-mono text-cyber-cyan flex items-center justify-end space-x-1 opacity-70 group-hover:opacity-100 transition-all duration-300">
+                    <span>LAUNCH_DETAILS_MOD()</span>
+                    <FaExternalLinkAlt size={8} />
+                  </div>
                 </div>
               </motion.div>
             ))}
@@ -217,6 +204,113 @@ export const ProjectContainer: React.FC<ProjectContainerProps> = ({ projects }) 
         </motion.div>
 
       </div>
+
+      {/* Project Details Modal Popup */}
+      <AnimatePresence>
+        {selectedProject && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.9, y: 20 }}
+              className="max-w-2xl w-full bg-cyber-darker border border-cyber-cyan/35 rounded-2xl shadow-glow-cyan overflow-hidden flex flex-col font-mono text-xs text-gray-300"
+            >
+              {/* Modal Header */}
+              <div className="flex justify-between items-center bg-cyber-dark px-6 py-4 border-b border-cyber-cyan/15">
+                <div className="flex items-center space-x-2">
+                  <div className="w-2.5 h-2.5 rounded-full bg-cyber-cyan animate-pulse" />
+                  <span className="font-bold tracking-widest text-cyber-cyan">
+                    PROJECT_SPECS // {selectedProject.name.toUpperCase().replace(/\s+/g, '_')}
+                  </span>
+                </div>
+                <button
+                  onClick={() => setSelectedProject(null)}
+                  className="text-cyber-gray-400 hover:text-red-500 transition duration-200 flex items-center space-x-1"
+                >
+                  <FaTimes size={14} />
+                  <span>[CLOSE]</span>
+                </button>
+              </div>
+
+              {/* Modal Body */}
+              <div className="p-6 space-y-6 overflow-y-auto max-h-[70vh]">
+                {/* Project Image Preview */}
+                {selectedProject.imageUrl && (
+                  <div className="relative border border-cyber-gray-800 rounded-xl overflow-hidden bg-black/50 aspect-video">
+                    <img
+                      src={selectedProject.imageUrl}
+                      alt={selectedProject.name}
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,0,0,0)_95%,rgba(0,240,255,0.05)_95%)] bg-[size:100%_12px] pointer-events-none opacity-40" />
+                  </div>
+                )}
+
+                {/* Details Section */}
+                <div className="space-y-4">
+                  <div className="flex flex-wrap justify-between items-center border-b border-cyber-gray-800 pb-3 gap-2">
+                    <div>
+                      <span className="text-cyber-gray-500">CATEGORY:</span>
+                      <span className="text-white ml-2 font-bold">{selectedProject.category || "Full Stack"}</span>
+                    </div>
+                    <div>
+                      <span className="text-cyber-gray-500">TIMELINE:</span>
+                      <span className="text-cyber-purple ml-2 font-bold">{selectedProject.date}</span>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <span className="text-cyber-cyan block">// DESCRIPTION:</span>
+                    <p className="text-white font-sans text-sm leading-relaxed whitespace-pre-line bg-cyber-black/40 border border-cyber-gray-800/30 p-4 rounded-xl">
+                      {selectedProject.description}
+                    </p>
+                  </div>
+
+                  <div className="space-y-2">
+                    <span className="text-cyber-cyan block">// INTEGRATED_TECH_STACK:</span>
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      {selectedProject.badges.map((badge, idx) => (
+                        <span
+                          key={idx}
+                          className={`text-[10px] px-2.5 py-1 bg-cyber-black border rounded-lg ${getBadgeStyle(badge)}`}
+                        >
+                          {badge}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Modal Footer (Action Links) */}
+              <div className="px-6 py-4 bg-cyber-dark border-t border-cyber-cyan/15 flex justify-end items-center gap-4">
+                {selectedProject.githubUrl && (
+                  <a
+                    href={selectedProject.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center space-x-2 px-4 py-2 border border-cyber-gray-600 hover:border-white hover:text-white transition duration-300 rounded font-bold"
+                  >
+                    <FaGithub size={14} />
+                    <span>SOURCE_CODE</span>
+                  </a>
+                )}
+                {selectedProject.liveUrl && (
+                  <a
+                    href={selectedProject.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center space-x-2 px-4 py-2 bg-cyber-cyan text-black hover:bg-white hover:shadow-glow-cyan-sm transition duration-300 rounded font-bold"
+                  >
+                    <FaExternalLinkAlt size={12} />
+                    <span>LIVE_MODULE</span>
+                  </a>
+                )}
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

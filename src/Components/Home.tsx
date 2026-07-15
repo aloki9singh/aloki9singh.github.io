@@ -2,10 +2,13 @@ import React from "react";
 import { HiArrowNarrowRight } from "react-icons/hi";
 import { Link } from "react-scroll";
 import { motion } from "framer-motion";
-import Resume from "../Download/Alok-Singh-Resume.pdf";
 import ProfileImg from "../Pngs/Alok Singh.png";
 
-export const Home = () => {
+interface HomeProps {
+  onOpenResume: () => void;
+}
+
+export const Home: React.FC<HomeProps> = ({ onOpenResume }) => {
   // Stagger container animation
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -74,7 +77,7 @@ export const Home = () => {
             variants={itemVariants}
             className="text-cyber-gray-300 py-6 max-w-[600px] text-sm md:text-base leading-relaxed"
           >
-            A 6ft tall Full Stack Developer originally from Orai (UP), based in Ghaziabad/Noida. Driven by engineering high-performance backend architectures and pixel-perfect UI systems. Balancing enterprise-level development with academic pursuits in MCA. Focused on delivering elegant, scalable, and responsive digital products.
+            A Full Stack Developer originally from Orai (UP), based in Ghaziabad/Noida. Driven by engineering high-performance backend architectures and pixel-perfect UI systems. Balancing enterprise-level development with academic pursuits in MCA. Focused on delivering elegant, scalable, and responsive digital products.
           </motion.p>
 
           <motion.div variants={itemVariants} className="flex flex-wrap gap-4 mt-2">
@@ -89,17 +92,15 @@ export const Home = () => {
               </motion.button>
             </Link>
 
-            <motion.a
+            <motion.button
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               id="resume-button-2"
-              href={Resume}
-              download="Alok-Singh-Resume.pdf"
-              onClick={() => window.open(Resume)}
-              className="px-6 py-3 bg-cyber-darker border border-cyber-gray-600 text-cyber-gray-300 hover:text-white hover:border-cyber-purple font-mono text-sm tracking-wider transition-all duration-300 rounded cursor-pointer"
+              onClick={onOpenResume}
+              className="px-6 py-3 bg-cyber-darker border border-cyber-gray-600 text-cyber-gray-300 hover:text-white hover:border-cyber-purple font-mono text-sm tracking-wider transition-all duration-300 rounded cursor-pointer text-center"
             >
-              DOWNLOAD CV
-            </motion.a>
+              VIEW RESUME
+            </motion.button>
           </motion.div>
         </motion.div>
 

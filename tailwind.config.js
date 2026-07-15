@@ -11,6 +11,7 @@ module.exports = {
           card: "#131724",
           cyan: "#00f0ff",
           purple: "#a855f7",
+          green: "#00ff9f",
           gray: {
             300: "#94a3b8",
             400: "#64748b",
@@ -25,8 +26,10 @@ module.exports = {
       boxShadow: {
         'glow-cyan': '0 0 15px rgba(0, 240, 255, 0.3)',
         'glow-purple': '0 0 15px rgba(168, 85, 247, 0.3)',
+        'glow-green': '0 0 15px rgba(0, 255, 159, 0.3)',
         'glow-cyan-sm': '0 0 8px rgba(0, 240, 255, 0.2)',
         'glow-purple-sm': '0 0 8px rgba(168, 85, 247, 0.2)',
+        'glow-green-sm': '0 0 8px rgba(0, 255, 159, 0.2)',
       },
       fontFamily: {
         mono: ['Fira Code', 'Courier New', 'monospace'],

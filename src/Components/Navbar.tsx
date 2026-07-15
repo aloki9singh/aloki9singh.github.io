@@ -5,13 +5,13 @@ import { HiOutlineMail as MailIcon } from "react-icons/hi";
 import { BsFillPersonLinesFill } from "react-icons/bs";
 import { Link } from "react-scroll";
 import { motion, AnimatePresence } from "framer-motion";
-import Resume from "../Download/Alok-Singh-Resume.pdf";
 
 interface NavbarProps {
   onOpenAdmin: () => void;
+  onOpenResume: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenAdmin }) => {
+export const Navbar: React.FC<NavbarProps> = ({ onOpenAdmin, onOpenResume }) => {
   const [nav, setNav] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -151,18 +151,22 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAdmin }) => {
           },
           {
             name: "Resume",
-            href: Resume,
+            href: "./resume.html",
             icon: <BsFillPersonLinesFill size={20} />,
             bg: "bg-[#334155]/95 border-cyber-cyan/30",
-            download: "Alok-Singh-Resume.pdf",
           },
         ].map((item, idx) => (
           <motion.a
             key={idx}
             href={item.href}
+            onClick={(e) => {
+              if (item.name === "Resume") {
+                e.preventDefault();
+                onOpenResume();
+              }
+            }}
             target="_blank"
             rel="noopener noreferrer"
-            download={item.download}
             whileHover={{ scale: 1.1, x: 5 }}
             className={`flex items-center justify-center w-10 h-10 lg:w-[120px] lg:h-12 lg:ml-[-80px] lg:hover:ml-[-10px] rounded-full lg:rounded-none lg:rounded-r-lg border-r-2 text-white transition-all duration-300 ${item.bg} shadow-lg shadow-black/40`}
           >

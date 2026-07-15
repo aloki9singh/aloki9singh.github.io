@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alok Singh - Resume</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        @media print {
+            body {
+                background-color: white;
+                color: black;
+                padding: 0;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .page-break {
+                page-break-before: always;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans p-6 sm:p-12">
+
+    <!-- Print / Back Controls (Hidden in Print Mode) -->
+    <div class="max-w-4xl mx-auto mb-6 flex justify-between items-center no-print">
+        <a href="./" class="px-4 py-2 bg-gray-900 text-white rounded-md text-sm font-semibold hover:bg-gray-800 transition duration-200">
+            ← Back to Portfolio
+        </a>
+        <button onclick="window.print()" class="px-4 py-2 bg-emerald-600 text-white rounded-md text-sm font-semibold hover:bg-emerald-700 transition duration-200">
+            Print / Save PDF
+        </button>
+    </div>
+
+    <div class="max-w-4xl mx-auto bg-white p-8 shadow-sm border border-gray-200 rounded-md">
+        <!-- Header Section -->
+        <div class="border-b-2 border-gray-900 pb-4 text-center sm:text-left flex flex-col sm:flex-row sm:justify-between sm:items-end">
+            <div>
+                <h1 class="text-4xl font-bold tracking-tight text-gray-900">Alok Singh</h1>
+                <p class="text-xl font-medium text-emerald-600 mt-1">Full-Stack Web Developer</p>
+            </div>
+            <div class="mt-4 sm:mt-0 text-sm text-gray-600 space-y-1 text-center sm:text-right">
+                <p>📍 Ghaziabad, UP | 📞 +91 8318739431</p>
+                <p>✉️ <a href="mailto:kshatriyaalok1997@gmail.com" class="hover:underline">kshatriyaalok1997@gmail.com</a></p>
+                <p>🔗 <a href="https://github.com/aloki9singh" target="_blank" class="hover:underline font-medium">github.com/aloki9singh</a> | <a href="https://aloki9singh.github.io/" target="_blank" class="hover:underline font-medium">Portfolio</a></p>
+            </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="mt-6">
+            <h2 class="text-lg font-bold uppercase tracking-wider text-gray-900 border-b border-gray-300 pb-1">Professional Summary</h2>
+            <p class="mt-2 text-gray-700 leading-relaxed text-sm">
+                Result-oriented Full-Stack Web Developer with enterprise experience at GrowingPro Technologies and a solid foundation of 2000+ hours of practical coding and 200+ Data Structures & Algorithms (DSA) problems solved. Specialized in architecting scalable internal tools, managing relational and non-relational databases (PostgreSQL, MongoDB), and optimizing backend execution using TypeScript, PM2, and Node.js.
+            </p>
+        </div>
+
+        <!-- Technical Skills -->
+        <div class="mt-6">
+            <h2 class="text-lg font-bold uppercase tracking-wider text-gray-900 border-b border-gray-300 pb-1">Technical Skills</h2>
+            <div class="mt-2 space-y-2 text-sm">
+                <p><strong class="text-gray-900">Languages & Frameworks:</strong> TypeScript, JavaScript (ES6+), React.js, Node.js, Express.js, HTML5, CSS3</p>
+                <p><strong class="text-gray-900">Databases & Architecture:</strong> PostgreSQL, MongoDB, pgAdmin 4, MERN Stack</p>
+                <p><strong class="text-gray-900">DevOps & Deployment:</strong> PM2, Terminus, Git/GitHub, Linux Environment</p>
+                <p><strong class="text-gray-900">UI Frameworks & State Management:</strong> Tailwind CSS, Responsive Web Design, Redux</p>
+            </div>
+        </div>
+
+        <!-- Experience -->
+        <div class="mt-6">
+            <h2 class="text-lg font-bold uppercase tracking-wider text-gray-900 border-b border-gray-300 pb-1">Professional Experience</h2>
+            <div class="mt-3">
+                <div class="flex justify-between items-baseline">
+                    <h3 class="font-bold text-gray-900">GrowingPro Technologies <span class="font-normal text-gray-600">| Noida, Sector 63</span></h3>
+                    <span class="text-xs font-semibold text-gray-500">Oct 2025 – Present</span>
+                </div>
+                <p class="text-sm font-medium text-emerald-600">Full-Stack Developer</p>
+                <ul class="list-disc pl-5 mt-2 text-sm text-gray-700 space-y-1">
+                    <li>Architected and deployed a scalable internal Enterprise CRM System using TypeScript, Node.js, and PostgreSQL to optimize business workflows.</li>
+                    <li>Designed highly responsive administrative dashboards using Tailwind CSS, streamlining operations for dynamic data rendering.</li>
+                    <li>Managed database health, structure optimization, and script performance across MongoDB and PostgreSQL setups via pgAdmin 4.</li>
+                    <li>Maintained 99.9% application uptime and live backend processes using PM2 configuration tools.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Technical Projects -->
+        <div class="mt-6">
+            <h2 class="text-lg font-bold uppercase tracking-wider text-gray-900 border-b border-gray-300 pb-1">Technical Projects</h2>
+            <div id="dynamic-projects" class="space-y-4">
+                <!-- Dynamic Projects will be injected here from localStorage, otherwise showing fallbacks -->
+                <div class="mt-3">
+                    <div class="flex justify-between items-baseline">
+                        <h3 class="font-bold text-gray-900">OwnWay <span class="text-xs font-normal text-gray-500">(MERN CRUD Web Application)</span></h3>
+                    </div>
+                    <p class="text-xs text-gray-600 font-medium">Tech Stack: React | MongoDB | Express | Node.js | JWT | Bcrypt</p>
+                    <ul class="list-disc pl-5 mt-1 text-sm text-gray-700 space-y-0.5">
+                        <li>Developed a custom-styled, fully responsive web application implementing end-to-end CRUD functionality.</li>
+                        <li>Built a secure admin dashboard leveraging JWT authentication and Bcrypt hashing to safely manage dynamic user posts.</li>
+                    </ul>
+                </div>
+
+                <div class="mt-3">
+                    <div class="flex justify-between items-baseline">
+                        <h3 class="font-bold text-gray-900">MyntShop <span class="text-xs font-normal text-gray-500">(E-Commerce Frontend Clone)</span></h3>
+                    </div>
+                    <p class="text-xs text-gray-600 font-medium">Tech Stack: React | Redux | JavaScript | Chakra-UI | Tailwind</p>
+                    <ul class="list-disc pl-5 mt-1 text-sm text-gray-700 space-y-0.5">
+                        <li>Engineered an interactive frontend application clone using Redux for predictable, centralized application state management.</li>
+                        <li>Implemented modular components for complex features including dynamic filters, client-side pagination, and user auth routing.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Education -->
+        <div class="mt-6">
+            <h2 class="text-lg font-bold uppercase tracking-wider text-gray-900 border-b border-gray-300 pb-1">Education</h2>
+            <div class="mt-3 space-y-3 text-sm">
+                <div class="flex justify-between">
+                    <div>
+                        <strong class="text-gray-900">Master of Computer Applications (MCA)</strong>
+                        <p class="text-gray-600 text-xs">Currently Pursuing (Submitted 2nd-Semester Projects)</p>
+                    </div>
+                    <span class="text-xs font-semibold text-gray-500">2025 – Present</span>
+                </div>
+                <div class="flex justify-between">
+                    <div>
+                        <strong class="text-gray-900">Full-Stack Web Development Certification</strong>
+                        <p class="text-gray-600 text-xs">Masai School, Bengaluru (Full-Time Curriculum)</p>
+                    </div>
+                    <span class="text-xs font-semibold text-gray-500">Graduated 2022</span>
+                </div>
+                <div class="flex justify-between">
+                    <div>
+                        <strong class="text-gray-900">Bachelor of Science (B.Sc.)</strong>
+                        <p class="text-gray-600 text-xs">Bundelkhand University, Jhansi</p>
+                    </div>
+                    <span class="text-xs font-semibold text-gray-500">2014 – 2017</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sync Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const saved = localStorage.getItem('alok_portfolio_logs');
+            if (saved) {
+                try {
+                    const projects = JSON.parse(saved).filter(p => p.published);
+                    if (projects && projects.length > 0) {
+                        const container = document.getElementById('dynamic-projects');
+                        container.innerHTML = ''; // Clear default fallbacks
+                        
+                        projects.forEach(proj => {
+                            const techStack = proj.badges.join(' | ');
+                            const links = [];
+                            if (proj.githubUrl) {
+                                links.push(`<a href="${proj.githubUrl}" target="_blank" class="text-blue-600 hover:underline font-bold">GitHub</a>`);
+                            }
+                            if (proj.liveUrl) {
+                                links.push(`<a href="${proj.liveUrl}" target="_blank" class="text-emerald-600 hover:underline font-bold">Live Link</a>`);
+                            }
+                            const linksStr = links.length > 0 ? `(${links.join(' | ')})` : '';
+                            
+                            const div = document.createElement('div');
+                            div.className = 'mt-3';
+                            div.innerHTML = `
+                                <div class="flex justify-between items-baseline">
+                                    <h3 class="font-bold text-gray-900">${proj.name} <span class="text-xs font-normal text-gray-500 ml-2 no-print">${linksStr}</span></h3>
+                                </div>
+                                <p class="text-xs text-gray-600 font-medium">Tech Stack: ${techStack}</p>
+                                <ul class="list-disc pl-5 mt-1 text-sm text-gray-700 space-y-0.5">
+                                    <li>${proj.description.replace(/\n/g, '<br/>')}</li>
+                                </ul>
+                            `;
+                            container.appendChild(div);
+                        });
+                    }
+                } catch(e) {
+                    console.error("Error syncing dynamic projects to resume", e);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
